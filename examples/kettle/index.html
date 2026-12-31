@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kettle: tea timer for the Mac menu bar</title>
+  <meta name="description" content="Pick a tea and Kettle counts it down in your menu bar, then tells you once. An example page: Kettle is a made-up app.">
+  <link rel="canonical" href="https://example.com/kettle">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Kettle: tea timer for the Mac menu bar">
+  <meta property="og:description" content="Give it four minutes.">
+  <meta property="og:url" content="https://example.com/kettle">
+  <meta property="og:image" content="https://example.com/kettle/share.png">
+  <meta property="og:image:alt" content="Kettle's page: a glass of tea and the words Give it four minutes">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#dcebe4">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <script src="kit.js"></script>
+  <script src="page.js" defer></script>
+  <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="kit.css">
+  <link rel="stylesheet" href="page.css">
+</head>
+<body>
+<a class="skip" href="#top">Skip to content</a>
+
+<header class="nav">
+  <a class="brand" href="#top"><img src="icon.svg" alt="" width="32" height="32">Kettle</a>
+  <nav class="menu" aria-label="Page">
+    <a href="#bar">Menu bar</a>
+    <a class="needs-js" href="#teas">Your teas</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#questions">Questions</a>
+  </nav>
+  <span class="clock" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 7h12v7a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM16 9h1.500a3 3 0 0 1 0 6H16"/></svg><b data-left>4:00</b></span>
+</header>
+
+<main id="top">
+  <section class="hero wrap">
+    <div>
+      <p class="label">Kettle · Tea timer for Mac</p>
+      <h1>Give it <span data-words>four minutes.</span></h1>
+      <p class="lead">Pick a tea. Kettle counts it down in your menu bar and tells you once, when it's ready.</p>
+      <div class="actions">
+        <a class="btn main" href="#pricing">Get Kettle for Mac</a>
+        <a class="btn line" href="#bar">See the menu bar</a>
+      </div>
+      <p class="fine">7-day free trial · $4 once · macOS 14 or later</p>
+    </div>
+
+    <div class="brew">
+      <svg class="glass" viewBox="0 40 400 320" role="img" aria-label="A glass of hot water with a tea bag in it">
+        <defs>
+          <clipPath id="in"><path d="M62 96H298L284 300a34 34 0 0 1-34 32H110a34 34 0 0 1-34-32z"/></clipPath>
+          <filter id="soft" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="17"/></filter>
+        </defs>
+        <g clip-path="url(#in)">
+          <rect class="water" x="40" y="96" width="280" height="250"/>
+          <g filter="url(#soft)">
+            <ellipse class="cloud a" cx="180" cy="232" rx="62" ry="50"/>
+            <ellipse class="cloud b" cx="150" cy="282" rx="70" ry="38"/>
+            <ellipse class="cloud c" cx="216" cy="270" rx="66" ry="44"/>
+          </g>
+          <rect class="full" x="40" y="96" width="280" height="250"/>
+        </g>
+        <g class="bag"><path d="M158 184l12-9h20l12 9v52a5 5 0 0 1-5 5h-34a5 5 0 0 1-5-5z"/><path d="M158 184h44"/></g>
+        <path class="rim" d="M50 62H310L294 304a40 40 0 0 1-40 38H106a40 40 0 0 1-40-38z"/>
+        <path class="rim" d="M307 110h22a42 42 0 0 1 0 84h-28"/>
+        <path class="string" d="M180 176C180 110 130 34 58 60C44 66 36 84 34 104"/>
+        <g class="tag"><rect x="4" y="104" width="58" height="42" rx="5"/><text x="33" y="130" text-anchor="middle" data-tag>4 min</text></g>
+        <path class="shine" d="M276 116l-10 160"/>
+      </svg>
+      <fieldset class="teas needs-js">
+        <legend class="label">What's in the cup?</legend>
+        <div data-teas></div>
+      </fieldset>
+      <div class="go needs-js">
+        <button class="btn main" type="button" data-go>Keep steeping</button>
+        <p class="fine" data-said role="status">Here, a minute takes two seconds.</p>
+      </div>
+      <noscript><p class="fine">With JavaScript on, you can steep a cup here and watch the page change with it.</p></noscript>
+    </div>
+  </section>
+
+  <section class="sec" id="bar">
+    <div class="wrap head rv">
+      <h2>Then it waits up here.</h2>
+      <p class="lead">No window, no Dock icon. One small number between your clock and your battery.</p>
+    </div>
+    <div class="desk" aria-hidden="true">
+      <div class="menubar"><span>Finder</span><span class="only-wide">File</span><span class="only-wide">Edit</span><span class="only-wide">View</span><span class="gap"></span><span class="mine"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 7h12v7a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM16 9h1.500a3 3 0 0 1 0 6H16"/></svg><b data-left>4:00</b></span><span>86%</span><span>Tue 16:20</span></div>
+      <div class="drop"><p><b data-name>Black tea</b><span data-heat>95°</span></p><div class="track"><i></i></div><p class="dim" data-state>Ready when you are</p></div>
+    </div>
+  </section>
+
+  <section class="sec wrap needs-js" id="teas">
+    <div class="head rv">
+      <h2>Every leaf has its own idea of late.</h2>
+      <p class="lead">Set each tea once. Change one here and the cup at the top changes too.</p>
+    </div>
+    <div class="shelf" data-shelf></div>
+  </section>
+
+  <section class="sec quietly">
+    <div class="wrap">
+      <p class="one rv">It rings once. It doesn't ask how the tea was.</p>
+      <dl>
+        <div><dt>Start from the keyboard</dt><dd>Control, Option and T steeps your last tea.</dd></div>
+        <div><dt>Second cup</dt><dd>Used leaves get a longer time by themselves.</dd></div>
+        <div><dt>In a meeting</dt><dd>When Focus is on, only the number changes colour.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="sec wrap pay" id="pricing">
+    <div class="head"><h2>Less than a box of tea.</h2></div>
+    <div class="price">
+      <p><b>$4</b> once</p>
+      <ul><li>7 days free, no card needed</li><li>All updates to Kettle 1</li><li>Every Mac you own</li></ul>
+      <a class="btn main" href="#questions">Buy Kettle</a>
+    </div>
+  </section>
+
+  <section class="sec wrap" id="questions">
+    <div class="head"><h2>Before it gets cold</h2></div>
+    <div class="faq">
+      <details><summary>Couldn't I just use the Clock app?</summary><p>Yes. Kettle saves you setting the minutes each time, and shows what's left without opening anything.</p></details>
+      <details><summary>Does it send anything anywhere?</summary><p>No. Your teas are saved on your Mac, and Kettle works without the internet.</p></details>
+      <details><summary>What happens after 7 days?</summary><p>The timer stops starting. Your teas stay saved in case you buy it later.</p></details>
+      <details><summary>Does it do coffee?</summary><p>It counts minutes, so yes. It won't say anything about it.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer class="end wrap">
+  <h2>Drink it while it's hot.</h2>
+  <div class="actions"><a class="btn main" href="#top">Make another cup</a></div>
+  <p class="fine made">Kettle is a made-up app. This page is an example for the <a href="https://github.com/getstudionine/skills">app page skills</a> by <a href="https://getstudionine.com">studio nine</a>.</p>
+</footer>
+
+<p class="toast" data-toast role="status"></p>
+</body>
+</html>

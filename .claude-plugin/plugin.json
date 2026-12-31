@@ -1,0 +1,9 @@
+{
+  "name": "app-pages",
+  "description": "Build app landing pages the way studio nine does: the page behaves like the app. Three skills: design the page, build the live demo, check it before it ships.",
+  "author": { "name": "studio nine", "url": "https://getstudionine.com" },
+  "homepage": "https://getstudionine.com",
+  "repository": "https://github.com/getstudionine/skills",
+  "license": "MIT",
+  "keywords": ["landing-page", "design", "frontend", "app", "demo", "css"]
+}

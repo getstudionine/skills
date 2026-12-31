@@ -1,0 +1,12 @@
+{
+  "name": "studionine",
+  "description": "Skills from studio nine, makers of small Mac apps.",
+  "owner": { "name": "studio nine" },
+  "plugins": [
+    {
+      "name": "app-pages",
+      "source": "./",
+      "description": "Build app landing pages the way studio nine does: the page behaves like the app."
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{NAME}}: {{WHAT IT IS, IN SEARCH WORDS}}</title>
+  <meta name="description" content="{{ONE OR TWO SENTENCES, 70 TO 160 CHARACTERS}}">
+  <link rel="canonical" href="{{URL}}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{TITLE}}">
+  <meta property="og:description" content="{{SHORT DESCRIPTION}}">
+  <meta property="og:url" content="{{URL}}">
+  <meta property="og:image" content="{{URL OF A 1200 x 630 PICTURE OF THE HERO}}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{WHAT THE PICTURE SHOWS}}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="{{BACKGROUND COLOUR}}">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <!-- kit.js stays here, not deferred: it marks the page as having JavaScript before the first paint -->
+  <script src="kit.js"></script>
+  <script src="page.js" defer></script>
+  <link rel="stylesheet" href="kit.css">
+  <link rel="stylesheet" href="page.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"{{NAME}}","operatingSystem":"{{SYSTEM}}","applicationCategory":"{{CATEGORY}}","offers":{"@type":"Offer","price":"{{0.00}}","priceCurrency":"USD"}}</script>
+</head>
+<body>
+<a class="skip" href="#top">Skip to content</a>
+
+<header class="nav">
+  <a class="brand" href="#top"><img src="icon.svg" alt="" width="32" height="32">{{NAME}}</a>
+  <nav class="menu" aria-label="Page">
+    <a href="#how">How it works</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#questions">Questions</a>
+  </nav>
+  <a class="btn main small" href="{{DOWNLOAD}}">Download</a>
+</header>
+
+<main id="top">
+  <section class="hero wrap">
+    <div>
+      <p class="label">{{NAME}} · {{KIND OF APP}}</p>
+      <h1>{{TWO TO FIVE WORDS}}</h1>
+      <p class="lead">{{WHAT IT DOES, ONE OR TWO SENTENCES}}</p>
+      <div class="actions">
+        <a class="btn main" href="{{DOWNLOAD}}">Get {{NAME}}</a>
+        <a class="btn line" href="#how">See how it works</a>
+      </div>
+      <p class="fine">{{TRIAL}} · {{PAYMENT}} · {{SYSTEM}}</p>
+    </div>
+    <div id="signature"><!-- the one interactive thing: build this first --></div>
+  </section>
+
+  <section class="sec wrap" id="how">
+    <div class="head rv"><h2>{{THE MAIN MOVE}}</h2><p class="lead">{{ONE SENTENCE}}</p></div>
+  </section>
+
+  <section class="sec wrap" id="pricing">
+    <div class="head"><h2>{{PRICING HEADLINE}}</h2></div>
+    <div class="prices">
+      <div class="price">
+        <h3>{{NAME}}</h3>
+        <p><b>{{PRICE}}</b> {{ONCE OR PER MONTH}}</p>
+        <ul><li>{{CONDITION}}</li></ul>
+        <a class="btn main" href="{{BUY}}">Buy {{NAME}}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec wrap" id="questions">
+    <div class="head"><h2>Questions</h2></div>
+    <div class="faq">
+      <details><summary>{{QUESTION}}</summary><p>{{ANSWER}}</p></details>
+    </div>
+  </section>
+</main>
+
+<footer class="end wrap">
+  <h2>{{LAST LINE}}</h2>
+  <div class="actions"><a class="btn main" href="{{DOWNLOAD}}">Get {{NAME}}</a></div>
+</footer>
+
+<p class="toast" data-toast role="status"></p>
+</body>
+</html>

@@ -1,0 +1,94 @@
+/* Kettle: the page is a cup of tea. It starts as clear water and takes the colour of whatever is steeping.
+   --steep goes from 0 to 1 and --tea is the tea's colour; both are set by page.js on <html>. */
+@font-face { font-family: "Archivo"; src: url(fonts/archivo.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+
+:root {
+  --steep: 0; --tea: #a4471a;
+  --water: #dcebe4; --leaf: #10302a; --steam: #f6fbf8;
+  --stain: calc(var(--steep) * 34%);
+  --bg: color-mix(in oklab, var(--tea) var(--stain), var(--water));
+  --card: color-mix(in oklab, var(--steam) 62%, var(--bg));
+  --ink: var(--leaf); --ink-2: color-mix(in srgb, var(--leaf) 88%, var(--bg));
+  --main: var(--leaf); --on-main: var(--steam);
+  --sans: "Archivo", system-ui, sans-serif; --mono: var(--sans);
+  --h-weight: 560; --h-width: 88%; --h-track: -.035em;
+}
+.label { font-size: 16px; font-weight: 560; }
+.nav { background: linear-gradient(var(--bg) 60%, transparent); }
+.clock { display: flex; align-items: center; gap: 7px; min-width: 92px; padding: 8px 14px; border-radius: 99px; background: var(--leaf); color: var(--steam); font-variant-numeric: tabular-nums; }
+.clock svg, .mine svg { fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linejoin: round; }
+
+/* the cup */
+.hero { grid-template-columns: 1.08fr 1fr; }
+.hero h1 { font-size: clamp(52px, 7.5vw, 106px); }
+.hero h1 [data-words] { display: block; }
+.brew { display: grid; justify-items: center; gap: 22px; }
+.glass { width: min(100%, 420px); height: auto; overflow: visible; }
+.water { fill: color-mix(in srgb, var(--steam) 70%, #a9d2c6); }
+.cloud { fill: var(--tea); opacity: calc(min(1, var(--steep) * 4)); transform-box: fill-box; transform-origin: 50% 40%; }
+.cloud.a { transform: scale(calc(.2 + var(--steep) * 2.6)); }
+.cloud.b { transform: scale(calc(.1 + var(--steep) * 2.9)); }
+.cloud.c { transform: scale(calc(.1 + var(--steep) * 2.3)); }
+.full { fill: var(--tea); opacity: calc(var(--steep) * var(--steep) * .9); }
+.rim { fill: none; stroke: var(--leaf); stroke-width: 5; stroke-linejoin: round; }
+.shine { fill: none; stroke: #fff; stroke-width: 7; stroke-linecap: round; opacity: .65; }
+.string { fill: none; stroke: var(--leaf); stroke-width: 2; }
+.bag { fill: color-mix(in oklab, var(--tea) calc(18% + var(--steep) * 50%), #fffaf0); stroke: color-mix(in srgb, var(--tea) 60%, var(--leaf)); stroke-width: 2; }
+.tag { stroke: var(--leaf); stroke-width: 2; fill: var(--steam); }
+.tag text { fill: var(--leaf); stroke: none; font: 640 15px var(--sans); }
+
+.teas { border: 0; padding: 0; min-width: 0; text-align: center; }
+.teas legend { margin: 0 auto 10px; }
+.teas > div { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.teas label { position: relative; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 15px; border-radius: 99px; font-size: 16px; font-weight: 560; cursor: pointer; box-shadow: inset 0 0 0 1.5px var(--line); }
+.teas input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.teas i { width: 13px; height: 13px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--leaf) 45%, transparent); }
+.teas label:has(:checked) { background: var(--leaf); color: var(--steam); }
+.teas label:has(:focus-visible) { outline: 3px solid var(--leaf); outline-offset: 3px; }
+.go { display: grid; justify-items: center; gap: 10px; }
+.go .btn { min-width: 190px; }
+
+/* the menu bar */
+.desk { position: relative; height: 330px; background: linear-gradient(165deg, #2d6a5b, var(--leaf) 75%); color: var(--steam); overflow: hidden; }
+.menubar { display: flex; align-items: center; gap: 22px; height: 46px; padding: 0 var(--pad); background: rgb(8 26 22 / .45); font-size: 17px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.menubar > :first-child { font-weight: 700; }
+.gap { flex: 1; }
+.mine { display: flex; align-items: center; gap: 7px; padding: 4px 11px; border-radius: 8px; background: rgb(255 255 255 / .2); }
+.drop { position: absolute; top: 58px; right: calc(var(--pad) + 60px); width: 300px; padding: 20px; border-radius: 16px; background: var(--steam); color: var(--leaf); box-shadow: 0 30px 60px -20px rgb(0 0 0 / .6); }
+.drop p { display: flex; justify-content: space-between; font-size: 18px; }
+.drop .dim { font-size: 16px; opacity: .8; }
+.track { height: 12px; margin: 16px 0; border-radius: 99px; background: rgb(16 48 42 / .14); overflow: hidden; }
+.track i { display: block; height: 100%; border-radius: 99px; background: var(--tea); transform-origin: left; transform: scaleX(var(--steep)); }
+
+/* the shelf */
+.shelf { border-top: 2px solid var(--leaf); }
+.row { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) 150px; gap: 28px; align-items: center; padding: 20px 0; border-bottom: 1px solid var(--line); }
+.row label { font: 560 clamp(30px, 4vw, 56px)/1.05 var(--display); font-stretch: 88%; letter-spacing: -.03em; }
+.row output { font-size: 18px; text-align: right; font-variant-numeric: tabular-nums; }
+.row input { appearance: none; width: 100%; height: 44px; background: linear-gradient(90deg, var(--c) var(--at), color-mix(in srgb, var(--leaf) 18%, transparent) 0) center / 100% 8px no-repeat; cursor: pointer; }
+.row input::-webkit-slider-thumb { appearance: none; width: 28px; height: 28px; border: 3px solid var(--steam); border-radius: 50%; background: var(--leaf); }
+.row input::-moz-range-thumb { width: 22px; height: 22px; border: 3px solid var(--steam); border-radius: 50%; background: var(--leaf); }
+
+.quietly { background: var(--leaf); color: var(--steam); }
+.one { font: 460 clamp(38px, 6.4vw, 96px)/1 var(--display); font-stretch: 88%; letter-spacing: -.035em; max-width: 15ch; text-wrap: balance; }
+.quietly dl { display: grid; gap: 14px; margin: clamp(48px, 7vw, 100px) 0 0 auto; width: min(100%, 720px); }
+.quietly dl div { display: grid; grid-template-columns: 240px 1fr; gap: 24px; }
+.quietly dt { font-weight: 640; }
+.quietly dd { margin: 0; color: #c3d8d0; }
+
+.pay { display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px; align-items: center; }
+.pay .head { margin: 0; }
+.price b { font-size: 96px; }
+.made { margin-top: 90px; max-width: 60ch; }
+
+@media (max-width: 900px) {
+  .hero, .pay { grid-template-columns: minmax(0, 1fr); }
+  .drop { right: var(--pad); }
+}
+@media (max-width: 600px) {
+  .glass { width: 300px; }
+  .row { grid-template-columns: 1fr auto; gap: 4px 16px; }
+  .row input { grid-column: 1 / -1; grid-row: 2; }
+  .menubar { gap: 14px; }
+  .quietly dl div { grid-template-columns: 1fr; gap: 2px; }
+}
